@@ -41,7 +41,7 @@ def calculate_tax(order):
     return subtotal * DEFAULT_TAX_OTHER
 
 def calculate_discount(order, customer):
-    subtotal = calculate_subtotal_again(order)
+    subtotal = calculate_subtotal(order)
     discount = 0
     if order["coupon"] == "VIP10":
         discount = subtotal * 0.10
