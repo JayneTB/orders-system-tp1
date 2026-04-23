@@ -1,13 +1,15 @@
 from services.order_service import calculate_subtotal
 from services.order_service import calculate_discount
+from config import DEFAULT_TAX_BR, DEFAULT_TAX_US, DEFAULT_TAX_OTHER
 
 def calculate_tax_again(order):
     subtotal = calculate_subtotal(order)
     if order["country"] == "BR":
-        return subtotal * 0.12
+        return subtotal * DEFAULT_TAX_BR
     elif order["country"] == "US":
-        return subtotal * 0.07
-    return subtotal * 0.10
+        return subtotal * DEFAULT_TAX_US
+    return subtotal * DEFAULT_TAX_OTHER
+
 
 
 
