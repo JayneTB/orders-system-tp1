@@ -1,7 +1,7 @@
-from services.order_service import calculate_subtotal_again
+from services.order_service import calculate_subtotal
 
 def calculate_tax_again(order):
-    subtotal = calculate_subtotal_again(order)
+    subtotal = calculate_subtotal(order)
     if order["country"] == "BR":
         return subtotal * 0.12
     elif order["country"] == "US":
@@ -9,7 +9,7 @@ def calculate_tax_again(order):
     return subtotal * 0.10
 
 def calculate_discount_again(order, customer):
-    subtotal = calculate_subtotal_again(order)
+    subtotal = calculate_subtotal(order)
     if order["coupon"] == "VIP10":
         return subtotal * 0.10
     elif order["coupon"] == "BLACK":

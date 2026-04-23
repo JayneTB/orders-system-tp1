@@ -31,11 +31,6 @@ def calculate_subtotal(order):
         total = total + item["qty"] * item["price"]
     return total
 
-def calculate_subtotal_again(order):
-    total = 0
-    for item in order["items"]:
-        total = total + item["qty"] * item["price"]
-    return total
 
 def calculate_tax(order):
     subtotal = calculate_subtotal(order)
