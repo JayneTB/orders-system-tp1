@@ -28,9 +28,8 @@ def find_customer(data, customer_id):
 def calculate_subtotal(order):
     total = 0
     for item in order["items"]:
-        total = total + item["qty"] * item["price"]
+        total += item["qty"] * item["price"]
     return total
-
 
 def calculate_tax(order):
     subtotal = calculate_subtotal(order)
@@ -41,8 +40,9 @@ def calculate_tax(order):
     return subtotal * DEFAULT_TAX_OTHER
 
 def calculate_discount(order, customer):
-    subtotal = calculate_subtotal(order)
+    subtotal = calculate_subtotal(order)  # ✅ corrigido
     discount = 0
+
     if order["coupon"] == "VIP10":
         discount = subtotal * 0.10
     elif order["coupon"] == "BLACK":
@@ -51,6 +51,7 @@ def calculate_discount(order, customer):
         discount = subtotal * 0.30
     elif customer and customer["segment"] == "vip":
         discount = subtotal * 0.05
+
     return discount
 
 def calculate_shipping(order):
@@ -68,26 +69,33 @@ def calculate_total(order, customer):
     tax = calculate_tax(order)
     discount = calculate_discount(order, customer)
     shipping = calculate_shipping(order)
+
     total = subtotal + tax + shipping - discount
+
     if total < 0:
         total = 0
+
     return total
 
 def risk_level(total, status):
     risk = "low"
+
     if total > MEDIUM_VALUE_LIMIT:
         risk = "medium"
+
     if total > HIGH_VALUE_LIMIT:
         risk = "high"
+
     if status == "pending" and total > HIGH_VALUE_LIMIT:
         risk = "critical"
+
     return risk
 
-def order_summary(order):
-    data = load_data()
-    customer = find_customer(data, order["customer_id"])
+# ✅ REFATORADO (MELHORIA 5)
+def order_summary(order, customer):
     total = calculate_total(order, customer)
     risk = risk_level(total, order["status"])
+
     return {
         "id": order["id"],
         "customer": customer["name"] if customer else "UNKNOWN",
@@ -99,12 +107,15 @@ def order_summary(order):
 
 def approve_pending_orders():
     data = load_data()
+
     for order in data["orders"]:
         customer = find_customer(data, order["customer_id"])
         total = calculate_total(order, customer)
+
         if order["status"] == "pending":
             if total > 2500:
                 order["status"] = "manual_review"
             else:
                 order["status"] = "approved"
+
     save_data(data)

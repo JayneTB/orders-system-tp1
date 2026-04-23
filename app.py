@@ -1,6 +1,7 @@
 from services.order_service import load_data, order_summary, approve_pending_orders
 from services.payment_service import payment_label
 from utils.formatter import format_money, status_label
+from services.order_service import find_customer
 
 def print_report():
     data = load_data()
@@ -10,7 +11,8 @@ def print_report():
     by_country = {}
 
     for order in data["orders"]:
-        summary = order_summary(order)
+        customer = find_customer(data, order["customer_id"])
+        summary = order_summary(order, customer)
         if summary["status"] == "pending":
             total_pending += 1
         total_value += summary["total"]
