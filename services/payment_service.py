@@ -1,4 +1,5 @@
 from services.order_service import calculate_subtotal
+from services.order_service import calculate_discount
 
 def calculate_tax_again(order):
     subtotal = calculate_subtotal(order)
@@ -8,17 +9,7 @@ def calculate_tax_again(order):
         return subtotal * 0.07
     return subtotal * 0.10
 
-def calculate_discount_again(order, customer):
-    subtotal = calculate_subtotal(order)
-    if order["coupon"] == "VIP10":
-        return subtotal * 0.10
-    elif order["coupon"] == "BLACK":
-        return subtotal * 0.20
-    elif order["coupon"] == "EMPLOYEE":
-        return subtotal * 0.30
-    elif customer and customer["segment"] == "vip":
-        return subtotal * 0.05
-    return 0
+
 
 def payment_label(status):
     if status in ["paid", "approved"]:
