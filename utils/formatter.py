@@ -4,8 +4,6 @@ def format_money(value):
 def normalize_name(name):
     return name.strip().title()
 
-def normalize_name_again(name):
-    return name.strip().title()
 
 def status_label(status):
     if status == "paid":
